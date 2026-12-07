@@ -1,169 +1,174 @@
-# AI-Arena-UE
+# AI Arena
 
-A combat-focused AI prototype built in Unreal Engine 5, demonstrating behavior-driven enemies using Behavior Trees, AI Perception, and modular combat systems.
+A third-person combat AI prototype developed in Unreal Engine 5 using C++, Behavior Trees, AI Perception, and Blueprints.
 
----
+The project demonstrates autonomous enemy agents capable of patrolling, detecting, pursuing, attacking, and reacquiring the player within an obstacle-filled arena.
 
-## Overview
+## Gameplay Showcase
 
-This project is a third-person arena where AI enemies patrol, detect the player, chase, attack, and disengage using a fully structured Behavior Tree system.
+[Watch the Gameplay Showcase](https://github.com/JaswinderJattana-gdev/AI-Arena-UE/releases/download/v1.0.0/AI-Arena-Showcase.mp4)
 
-The goal of this project was to build a **clean, extensible AI foundation** that can be expanded into more advanced enemy behaviors and combat systems.
+[Download the Windows Build](https://github.com/JaswinderJattana-gdev/AI-Arena-UE/releases/download/v1.0.0/AI-Arena-Windows-v1.0.0.zip)
 
----
+## Core Features
 
-## Features
+| System | Implementation |
+| --- | --- |
+| AI Decision Making | Behavior Trees and Blackboard-driven logic |
+| AI Perception | Sight-based detection and target reacquisition |
+| Navigation | NavMesh-based movement and obstacle navigation |
+| Combat | Range validation, attack montages and damage |
+| Multiple Enemies | Independent enemy controllers and behavior execution |
+| State Visualization | Real-time enemy state labels |
+| Player Systems | Health, damage feedback, knockback and respawn |
+| HUD | Animated health bar with dynamic color transitions |
 
-### AI Behavior System
+## AI Architecture
 
-* Patrol → Detect → Chase → Attack → Lost → Return to Patrol
-* Behavior Trees with modular task nodes
-* Blackboard-driven decision making
+The enemy AI uses a combination of C++ and Blueprint-driven systems. Perception events update Blackboard values, which influence Behavior Tree decisions and subsequent gameplay actions.
 
-### AI Perception
-
-* Sight-based detection using Unreal’s AI Perception system
-* Dynamic target acquisition and loss handling
-
-### Combat System
-
-* Attack montages (combo-ready structure)
-* Damage system with health tracking
-* Player knockback on hit
-* Attack range validation
-
-### State Debug System
-
-* Real-time enemy state display:
-
-  * PATROLLING
-  * CHASING
-  * ATTACKING
-  * LOST
-
-### Multiple Enemy Support
-
-* Independent AI agents operating simultaneously
-* No cross-targeting between enemies
-* Scalable behavior architecture
-
-### Player HUD
-
-* Dynamic health bar
-* Smooth interpolation
-* Color transitions (green → yellow → red)
-* Damage feedback flash
-
----
-
-## Tech Stack
-
-* Unreal Engine 5.7
-* C++
-* Blueprint (Behavior Trees, UI, AI Tasks)
-* AI Perception System
-* Animation Montages
-
----
-
-## Project Structure
-
-```plaintext
-Source/
-  AI/
-    ArenaEnemyCharacter
-    ArenaEnemyController
-
-Content/
-  AI/
-    BehaviorTrees/
-    Blackboard/
-    Tasks/
-    Services/
-
-  Characters/
-  UI/
-  Maps/
+```mermaid
+flowchart TD
+    A[AI Perception] --> B[AI Controller]
+    B --> C[Blackboard]
+    C --> D[Behavior Tree]
+    D --> E[Patrol]
+    D --> F[Pursuit]
+    D --> G[Attack]
+    D --> H[Lost Target]
+    E --> I[Navigation System]
+    F --> I
+    G --> J[Combat System]
+    H --> I
 ```
 
----
+### Behavior States
 
-## Demo
+```mermaid
+stateDiagram-v2
+    [*] --> Patrolling
+    Patrolling --> Chasing: Player detected
+    Chasing --> Attacking: Within attack range
+    Attacking --> Chasing: Player moves away
+    Chasing --> Lost: Target lost
+    Attacking --> Lost: Target lost
+    Lost --> Chasing: Target reacquired
+    Lost --> Patrolling: Search ends
+```
 
-*(....)*
+Each enemy operates independently, allowing multiple agents to respond to the player simultaneously without relying on scripted encounter sequences.
 
----
+## Technical Implementation
 
-## Key Learnings
+### Behavior Trees and Blackboard
 
-* Designing AI using Behavior Trees for clarity and scalability
-* Integrating C++ systems with Blueprint-driven workflows
-* Debugging AI state transitions and perception edge cases
-* Structuring reusable AI logic for multiple agents
+- Modular AI behavior execution.
+- Blackboard-driven state transitions.
+- Separation of decision-making and gameplay execution.
+- Reusable behavior logic across multiple enemies.
 
----
+### Perception and Navigation
 
-## Future Scope
+- Sight-based player detection.
+- Dynamic target acquisition and loss handling.
+- Navigation around pillars, walls and arena obstacles.
+- Pursuit and target reacquisition during gameplay.
 
-This project is intended as a **base system for advanced AI development**. Planned upgrades include:
+### Combat and Animation
 
-### Combat & Animation
+- Distance-based attack validation.
+- Animation montage-driven attacks.
+- Modular damage and health systems.
+- Player knockback and visual damage feedback.
+- Player death and respawn.
 
-* Player hit reaction animations
-* Root-motion attacks with forward momentum
-* Combo chaining and attack variety
-* Stagger / interruption system
+### Runtime Debugging
 
-### Advanced AI
+Enemy state labels provide immediate visual feedback during gameplay:
 
-* Flanking and group tactics
-* Dynamic difficulty adjustment
-* Threat-based target prioritization
-* Memory system (last seen positions, prediction)
+- PATROLLING
+- CHASING
+- ATTACKING
+- LOST
 
-### Enemy Types
+These labels make it easier to observe and debug AI behavior transitions.
 
-* Ranged enemies
-* Heavy / tank enemies
-* Fast / evasive enemies
-* Boss AI with multi-phase behavior
+## Technologies
 
-### Systems Expansion
+- Unreal Engine 5.8
+- C++
+- Unreal Blueprints
+- Behavior Trees
+- Blackboard System
+- AI Perception
+- Navigation Mesh
+- Animation Montages
+- Unreal Motion Graphics
 
-* Damage types and resistances
-* Status effects (stun, slow, knockdown)
-* Aggro system
-* Spawn waves and arena progression
+## Running the Game
 
-### Polish
+### Standalone Windows Build
 
-* Improved VFX for hits and feedback
-* Audio integration (footsteps, attacks, alerts)
-* Cinematic camera moments
-* Better UI/UX feedback
+1. Download the Windows build from the Releases section.
+2. Extract the entire ZIP archive.
+3. Run `UnrealAIArenaDemo.exe`.
 
----
+Unreal Engine is not required to run the packaged build.
 
-## Setup Instructions
+### Running from Source
 
-1. Clone the repository
-2. Open the `.uproject` file in Unreal Engine 5.7
-3. Generate project files if prompted
-4. Build (if needed)
-5. Open `L_Arena` map and press Play
+Requirements:
 
----
+- Unreal Engine 5.8
+- Visual Studio with C++ game development support
 
-## Author
+Clone the repository:
 
-Jaswinder Singh 
-Applied Computer Science Student
-Game Development & AI Systems Focus
+```bash
+git clone https://github.com/JaswinderJattana-gdev/AI-Arena-UE.git
+```
 
----
+1. Open `UnrealAIArenaDemo.uproject`.
+2. Generate project files or rebuild modules if prompted.
+3. Open the `L_Arena` map.
+4. Press Play.
 
-## Notes
+## Project Objectives
 
-This project focuses on **AI systems design and gameplay logic**, with visual polish kept minimal intentionally during development.
+The primary objective was to develop a modular foundation for
+game AI while gaining practical experience in:
 
----
+- Behavior-driven gameplay architecture.
+- C++ and Blueprint integration.
+- AI perception and navigation.
+- Combat system design.
+- Multi-agent behavior debugging.
+- Animation and gameplay integration.
+
+## Limitations
+
+The project focuses on individual enemy intelligence rather
+than coordinated squad tactics. Advanced enemy types, group
+strategies and additional combat mechanics are outside the
+scope of this release.
+
+Visual design is intentionally minimal to emphasize the
+underlying AI and gameplay systems.
+
+## Showcase Production
+
+The gameplay showcase was captured using ShowcaseAI, a
+custom automated gameplay direction and cinematic recording
+tool developed separately for portfolio production.
+
+Enemy behavior shown in the recording is generated by the
+project's runtime AI systems.
+
+## Developer
+
+**Jaswinder Singh**
+
+Applied Computer Science — Game Development  
+Acadia University
+
+[GitHub Profile](https://github.com/JaswinderJattana-gdev)
