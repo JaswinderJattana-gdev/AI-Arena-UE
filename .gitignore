@@ -18,3 +18,12 @@ Thumbs.db
 
 UpgradeLog.htm
 .vsconfig
+# Visual Studio generated files
+*.slnx
+
+# ShowcaseAI generated assets
+/Content/ShowcaseAI_Generated/
+
+# Python cache
+__pycache__/
+*.pyc
